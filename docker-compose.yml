@@ -1,0 +1,34 @@
+version: "3.9"
+services:
+db:
+image: postgres:16
+ports: ["5432:5432"]
+environment:
+POSTGRES_PASSWORD: postgres
+POSTGRES_DB: kemya
+volumes:
+- db_data:/var/lib/postgresql/data
+backend:
+build: ./backend
+command: pnpm dev
+env_file: .env
+environment:
+DATABASE_URL: ${DATABASE_URL}
+JWT_SECRET: ${JWT_SECRET}
+CORS_ORIGINS: ${CORS_ORIGINS}
+PORT: 4000
+ports: ["4000:4000"]
+depends_on: [db]
+volumes:
+- ./backend:/app
+frontend:
+build: ./frontend
+command: pnpm dev
+environment:
+NEXT_PUBLIC_API_URL: http://localhost:4000
+ports: ["3000:3000"]
+depends_on: [backend]
+volumes:
+- ./frontend:/app
+volumes:
+db_data:

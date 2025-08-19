@@ -1,0 +1,23 @@
+{
+"name": "kemya-project",
+"private": true,
+"packageManager": "pnpm@9.6.0",
+"scripts": {
+"dev": "turbo run dev --parallel",
+"build": "turbo run build",
+"lint": "turbo run lint",
+"typecheck": "turbo run typecheck",
+"test": "turbo run test",
+"generate:contracts": "turbo run generate:contracts",
+"prepare": "husky install"
+},
+"devDependencies": {
+"@commitlint/cli": "19.5.0",
+"@commitlint/config-conventional": "19.5.0",
+"eslint": "9.9.0",
+"prettier": "3.3.3",
+"husky": "9.1.6",
+"lint-staged": "15.2.9",
+"turbo": "2.1.3"
+}
+}

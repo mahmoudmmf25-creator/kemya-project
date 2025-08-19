@@ -1,0 +1,66 @@
+generator client {
+CUSTOMER
+VENDOR
+ADMIN
+}
+
+
+model Vendor {
+id String @id @default(cuid())
+name String
+ownerId String @unique
+owner User @relation(fields: [ownerId], references: [id])
+products Product[]
+createdAt DateTime @default(now())
+}
+
+
+model Product {
+id String @id @default(cuid())
+title String
+slug String @unique
+description String?
+price Int
+currency String @default("EGP")
+images String[]
+vendorId String
+vendor Vendor @relation(fields: [vendorId], references: [id])
+stock Int @default(0)
+ratingAvg Float?
+createdAt DateTime @default(now())
+orderItems OrderItem[]
+}
+
+
+model OrderItem {
+id String @id @default(cuid())
+orderId String
+productId String
+title String
+qty Int
+unitPrice Int
+order Order @relation(fields: [orderId], references: [id])
+product Product @relation(fields: [productId], references: [id])
+}
+
+
+model Order {
+id String @id @default(cuid())
+userId String
+user User @relation(fields: [userId], references: [id])
+status OrderStatus @default(PENDING)
+subtotal Int
+deliveryFee Int @default(0)
+total Int
+createdAt DateTime @default(now())
+items OrderItem[]
+}
+
+
+enum OrderStatus {
+PENDING
+PAID
+SHIPPED
+DELIVERED
+CANCELLED
+}
